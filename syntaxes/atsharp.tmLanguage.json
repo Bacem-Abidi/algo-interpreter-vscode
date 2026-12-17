@@ -1,0 +1,135 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AT#",
+  "scopeName": "source.atsharp",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#chars" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#booleans" },
+    { "include": "#builtins" },
+    { "include": "#operators" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.atsharp",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.atsharp",
+          "begin": "/\\*",
+          "end": "\\*/"
+        },
+        {
+          "name": "comment.block.pascal.atsharp",
+          "begin": "\\{",
+          "end": "\\}"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.atsharp",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.atsharp",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "chars": {
+      "patterns": [
+        {
+          "name": "string.quoted.single.atsharp",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            {
+              "name": "constant.character.escape.atsharp",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.atsharp",
+          "match": "\\b\\d+([.,]\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.atsharp",
+          "match": "(?i)\\b(Si|Alors|Sinon|FinSi|TantQue|Faire|FinTantQue|Pour|De|A|FinPour|Répéter|Repeter|Jusqu'à|Jusqua|Selon|Cas|FinSelon|Retourner)\\b"
+        },
+        {
+          "name": "keyword.declaration.atsharp",
+          "match": "(?i)\\b(Algorithme|Variables|Variable|Constante|Type|Fonction|Fonctions|Procédure|Procedures|Enregistrement|Début|Debut|Fin)\\b"
+        },
+        {
+          "name": "support.function.io.atsharp",
+          "match": "(?i)\\b(Ecrire|Écrire|Lire)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.atsharp",
+          "match": "(?i)\\b(Et|Ou|Non|Div|Mod)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.atsharp",
+          "match": "(?i)\\b(Entier|Réel|Reel|Chaîne|Chaine|Booléen|Booleen|Tableau)\\b"
+        }
+      ]
+    },
+    "booleans": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.atsharp",
+          "match": "(?i)\\b(Vrai|Faux)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.atsharp",
+          "match": "(?i)\\b(Abs|Racine|Carré|Carre|Arrondi|Ent|Puissance|Aléatoire|Aleatoire|Longueur|Trouve|Majuscule|Minuscule|Valeur|ConvCh|Concaténer|Concatener|Sous_Chaîne|SousChaine)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.atsharp",
+          "match": "(<-|←|<>|<=|>=|=|<|>|\\+|-|\\*|/|\\.\\.)"
+        }
+      ]
+    },
+    "identifiers": {
+      "patterns": [
+        {
+          "name": "variable.other.atsharp",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_']*\\b"
+        }
+      ]
+    }
+  }
+}

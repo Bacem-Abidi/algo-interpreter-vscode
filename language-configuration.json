@@ -1,0 +1,29 @@
+{
+  "comments": {
+    "lineComment": "//",
+    "blockComment": ["/*", "*/"]
+  },
+  "brackets": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "{", "close": "}" },
+    { "open": "[", "close": "]" },
+    { "open": "(", "close": ")" },
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "'", "close": "'", "notIn": ["string"] },
+    { "open": "/*", "close": "*/", "notIn": ["string"] }
+  ],
+  "surroundingPairs": [
+    ["{", "}"],
+    ["[", "]"],
+    ["(", ")"],
+    ["\"", "\""]
+  ],
+  "indentationRules": {
+    "increaseIndentPattern": "(?i)^\\s*(Algorithme|Début|Debut|Si|Sinon|TantQue|Pour|Faire|Répéter|Selon|Cas|Fonction|Procédure|Enregistrement|Variables|Constante|Type).*$",
+    "decreaseIndentPattern": "(?i)^\\s*(Fin|FinSi|FinTantQue|FinPour|FinSelon|Jusqu'à|Jusqua|Sinon).*$"
+  }
+}

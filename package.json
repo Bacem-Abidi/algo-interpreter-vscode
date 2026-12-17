@@ -1,0 +1,165 @@
+{
+  "name": "vscode-atsharp",
+  "displayName": "AT# — Algorithmique Tunisienne",
+  "description": "Interpreteur pour le langage AT# (.algo) : coloration syntaxique, erreurs en direct, exécution et débogage.",
+  "version": "1.0.0",
+  "publisher": "Bacem-Abidi",
+  "author": {
+    "name": "Bacem Abidi",
+    "url": "https://github.com/Bacem-Abidi"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://github.com/Bacem-Abidi/algo-interpreter-vscode#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bacem-Abidi/algo-interpreter-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Bacem-Abidi/algo-interpreter-vscode/issues"
+  },
+  "keywords": [
+    "atsharp",
+    "algo",
+    "algorithme",
+    "algorithmique",
+    "pseudo-code",
+    "tunisia",
+    "education",
+    "bac"
+  ],
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters",
+    "Education"
+  ],
+  "activationEvents": [
+    "onLanguage:atsharp",
+    "onDebug"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "debuggers": [
+      {
+        "type": "atsharp",
+        "label": "AT# Debugger",
+        "languages": [
+          "atsharp"
+        ],
+        "program": "./bin/atsharp-dap",
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to the .algo file to debug"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": true,
+                "description": "Pause at the first statement"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "atsharp",
+            "request": "launch",
+            "name": "AT# : Déboguer le fichier courant",
+            "program": "${file}",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "AT# : Launch",
+            "description": "Lance le débogueur AT# sur un fichier .algo",
+            "body": {
+              "type": "atsharp",
+              "request": "launch",
+              "name": "AT# : Debug",
+              "program": "^\"\\${file}\"",
+              "stopOnEntry": true
+            }
+          }
+        ]
+      }
+    ],
+    "languages": [
+      {
+        "id": "atsharp",
+        "aliases": [
+          "AT#",
+          "atsharp",
+          "algo"
+        ],
+        "extensions": [
+          ".algo"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "atsharp",
+        "scopeName": "source.atsharp",
+        "path": "./syntaxes/atsharp.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "atsharp.run",
+        "title": "AT# : Exécuter le fichier courant"
+      },
+      {
+        "command": "atsharp.check",
+        "title": "AT# : Vérifier sans exécuter"
+      },
+      {
+        "command": "atsharp.transpile",
+        "title": "AT# : Transpiler vers un autre langage…"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "atsharp.run",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "editorLangId == atsharp"
+      }
+    ],
+    "configuration": {
+      "title": "AT#",
+      "properties": {
+        "atsharp.path": {
+          "type": "string",
+          "default": "atsharp",
+          "description": "Chemin vers le binaire atsharp."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "prepare-bin": "bash scripts/prepare-bin.sh",
+    "package": "npm run prepare-bin && npm run compile && vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
